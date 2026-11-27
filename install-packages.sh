@@ -13,12 +13,27 @@ NC='\033[0m' # No Color
 
 PACMAN_PACKAGES=(
     hyprland
-    hyprpaper
     hyprshot
     hyprland-qt-support
     hyprpolkitagent
     hyprutils
     hyprcursor
+    xdg-desktop-portal-hyprland
+    xdg-desktop-portal-gtk
+    kwallet-pam
+    xorg-xrandr
+    kitty
+    zed
+    neovim
+    direnv
+    fastfetch
+    playerctl
+    openrgb
+    tailscale
+    swayimg
+    okular
+    jq
+    inotify-tools
     vlc
     thunar
     thunar-archive-plugin
@@ -36,32 +51,17 @@ PACMAN_PACKAGES=(
     lib32-nvidia-utils
     nvidia-utils
     nvidia-settings
-    ddcutil
-    brightnessctl
     networkmanager
-    lm_sensors
     fish
-    aubio
-    libpipewire
-    glibc
-    qt6-declarative
-    gcc-libs
-    material-symbols-fonts
-    swappy
-    libqalculate
-    bash
-    qt6-base
     ttf-cascadia-code-nerd
     ttf-cascadia-mono-nerd
-    cmake
-    ninja
 )
 
 AUR_PACKAGES=(
-    caelestia-cli
-    app2unit
+    # AUR dependencies of packages/caelestia-shell-deps, which makepkg can't install itself
+    quickshell-git
     libcava
-    cursor-bin
+    ttf-rubik-vf
     spicetify-cli
     protontricks
     vesktop-bin
@@ -69,7 +69,9 @@ AUR_PACKAGES=(
     wtype-git
     zen-browser-bin
     bibata-cursor-theme-bin
-    quickshell-git
+    vicinae-bin
+    input-remapper-git
+    zapfast-bin
 )
 
 # Function to print colored messages
@@ -132,6 +134,14 @@ if [ ${#AUR_PACKAGES[@]} -gt 0 ]; then
 else
     print_warn "No AUR packages to install"
 fi
+
+# Dependencies of the caelestia shell and CLI, which are built from this repo. The CLI's goes first since the
+# shell's depends on it
+print_info "Installing caelestia dependency packages..."
+for pkg in caelestia-cli-deps caelestia-shell-deps; do
+    # makepkg, since yay -B runs `git reset --hard` on this repo
+    (cd "$(dirname "$(realpath "$0")")/packages/$pkg" && makepkg -si --noconfirm --needed)
+done
 
 print_info "Package installation completed!"
 

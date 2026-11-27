@@ -1,0 +1,5 @@
+# makepkg and yay output
+*/src/
+*/pkg/
+*.pkg.tar.*
+.SRCINFO

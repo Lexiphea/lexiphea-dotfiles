@@ -7,8 +7,8 @@ hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.kill())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(vars.fileManager))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(vars.ide))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind("SHIFT + ALT + SPACE", hl.dsp.global("caelestia:launcher"))
-hl.bind("ALT + SPACE", hl.dsp.exec_cmd(vars.menu))
+hl.bind("ALT + SPACE", hl.dsp.global("caelestia:launcher"))
+-- hl.bind("ALT + SPACE", hl.dsp.exec_cmd(vars.menu))
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 
@@ -37,6 +37,8 @@ hl.bind(mainMod .. " + SHIFT + left", hl.dsp.window.move({ direction = "left" })
 hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.move({ direction = "right" }))
 hl.bind(mainMod .. " + SHIFT + up", hl.dsp.window.move({ direction = "up" }))
 hl.bind(mainMod .. " + SHIFT + down", hl.dsp.window.move({ direction = "down" }))
+hl.bind(mainMod .. " + SHIFT + ALT + left", hl.dsp.layout("swapcol l"))
+hl.bind(mainMod .. " + SHIFT + ALT + right", hl.dsp.layout("swapcol r"))
 
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
@@ -55,6 +57,9 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m region --freeze --clipboard-only --silent"), { locked = true })
 hl.bind("CTRL + Print", hl.dsp.exec_cmd("hyprshot -m window --freeze --clipboard-only --silent"), { locked = true })
 hl.bind("CTRL + SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m output --freeze --clipboard-only --silent"), { locked = true })
+
+-- Locked so it still works to switch back while the screens are off or the session is locked.
+hl.bind(mainMod .. " + CTRL + SHIFT + H", require("headless").toggle, { locked = true })
 
 hl.bind(mainMod .. " + ALT + R", hl.dsp.exec_cmd("~/Scripts/restart_caelestia.sh"))
 hl.bind(mainMod .. " + Escape", hl.dsp.global("caelestia:lock"))

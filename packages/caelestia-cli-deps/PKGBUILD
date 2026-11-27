@@ -1,0 +1,22 @@
+# Dependencies of the caelestia CLI in ~/.dotfiles/caelestia-cli (Rust; setup-dotfiles.sh builds it with cargo).
+# After changing the list, bump pkgrel and reinstall with `makepkg -si` in this folder. Not `yay -B`: it runs
+# `git reset --hard` on the dotfiles repo and wipes uncommitted changes
+
+pkgname=caelestia-cli-deps
+pkgver=1
+pkgrel=3
+pkgdesc='Dependencies of the caelestia CLI in ~/.dotfiles'
+arch=(any)
+depends=(
+    rust                  # Builds the binary
+    hyprland
+    dconf                 # GTK theme
+    ffmpeg                # Video wallpapers
+    gpu-screen-recorder
+    slurp                 # Region recordings
+    grim                  # Screenshots in the shell and Hyprland binds
+    libnotify
+    wl-clipboard
+    xdg-utils
+    git
+)

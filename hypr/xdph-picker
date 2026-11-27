@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Screen-share picker for xdg-desktop-portal-hyprland (see xdph.conf).
+# `caelestia record` leaves its target in a request file: `window:<hyprctl address>` or
+# `workspace:<name>`. Answer that without a popup; anything else gets the normal picker.
+
+req="${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/record/portal-target"
+[[ -f $req ]] || exec hyprland-share-picker "$@"
+target=$(<"$req")
+rm -f "$req"
+
+case $target in
+window:*)
+    addr=$((${target#window:}))
+    # Entries: <handle>[HC>]<class>[HT>]<title>[HE>]<address as decimal>[HA>]
+    list=$XDPH_WINDOW_SHARING_LIST
+    before=${list%%"[HE>]$addr[HA>]"*}
+    if [[ $before != "$list" ]]; then
+        entry=${before##*'[HA>]'}
+        echo "[SELECTION]/window:${entry%%'[HC>]'*}"
+        exit 0
+    fi
+    ;;
+workspace:*)
+    name=${target#workspace:}
+    # Entries: <id>[HN>]<len>:<name>[HM>]<outputs>[HE>]
+    list=$XDPH_WORKSPACE_SHARING_LIST_V3
+    while [[ $list == *'[HE>]'* ]]; do
+        entry=${list%%'[HE>]'*}
+        list=${list#*'[HE>]'}
+        ws=${entry#*'[HN>]'}
+        ws=${ws%%'[HM>]'*}
+        if [[ ${ws#*:} == "$name" ]]; then
+            echo "[SELECTION]/workspace-id:${entry%%'[HN>]'*}"
+            exit 0
+        fi
+    done
+    ;;
+esac
+echo "caelestia: $target is not shareable" >&2
+exit 1

@@ -5,7 +5,6 @@ hl.config({
 })
 
 require("variables")
-require("scheme.current")
 require("monitors")
 require("env")
 require("autoexec")

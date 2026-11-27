@@ -1,0 +1,12 @@
+[Unit]
+Description=Apply OpenRGB Profile
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/sleep 5
+ExecStart=/usr/bin/timeout 20s /usr/bin/openrgb --noautoconnect --profile "black"
+
+[Install]
+WantedBy=graphical-session.target

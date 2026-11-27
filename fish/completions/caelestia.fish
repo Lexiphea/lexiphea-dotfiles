@@ -1,0 +1,1 @@
+../../caelestia-cli/completions/caelestia.fish

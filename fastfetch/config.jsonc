@@ -23,7 +23,7 @@
     },
     "printRemaining": true,
     "preserveAspectRatio": false,
-    "recache": false,
+    "cache": false,
     "position": "left",
     "chafa": {
       "fgOnly": false,
@@ -182,26 +182,6 @@
       "detectPlugin": false
     },
     {
-      "type": "wmtheme",
-      "keyIcon": "󰓸"
-    },
-    {
-      "type": "theme",
-      "keyIcon": "󰉼"
-    },
-    {
-      "type": "icons",
-      "keyIcon": ""
-    },
-    {
-      "type": "font",
-      "keyIcon": ""
-    },
-    {
-      "type": "cursor",
-      "keyIcon": "󰆿"
-    },
-    {
       "type": "terminal",
       "keyIcon": ""
     },
@@ -221,7 +201,7 @@
       "driverSpecific": false,
       "detectionMethod": "pci",
       "temp": false,
-      "hideType": "none",
+      "hideType": "integrated",
       "percent": {
         "green": 50,
         "yellow": 80,
@@ -296,24 +276,6 @@
       "type": "poweradapter",
       "keyIcon": "󰚥"
     },
-    {
-      "type": "locale",
-      "keyIcon": ""
-    },
-    "break",
-    {
-      "type": "colors",
-      "key": " ",
-      "keyIcon": "",
-      "symbol": "block",
-      "paddingLeft": 0,
-      "block": {
-        "width": 3,
-        "range": [
-          0,
-          15
-        ]
-      }
-    }
+    "break"
   ]
 }

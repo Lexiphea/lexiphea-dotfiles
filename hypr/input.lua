@@ -8,7 +8,11 @@ hl.config({
 
         follow_mouse = 1,
 
-        sensitivity = 0,
+        accel_profile           = "flat",
+        sensitivity             = 0,
+        repeat_rate             = 25,
+        emulate_discrete_scroll = 1,
+        scroll_factor           = 1,
 
         touchpad = {
             natural_scroll = false,

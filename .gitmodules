@@ -1,0 +1,6 @@
+[submodule "caelestia-shell"]
+	path = caelestia-shell
+	url = https://github.com/Lexiphea/shell.git
+[submodule "caelestia-cli"]
+	path = caelestia-cli
+	url = https://github.com/Lexiphea/cli.git

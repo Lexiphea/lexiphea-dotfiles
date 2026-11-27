@@ -3,7 +3,16 @@
     "enableGtk": true,
     "enableQt": true,
     "enableChromium": false,
+    "enableFuzzel": false,
+    "enableNvtop": false,
+    "enableHtop": false,
+    "enablePandora": false,
+    "enableWarp": false,
+    "discordClients": ["vesktop"],
     "iconThemeDark": "breeze-dark",
     "iconThemeLight": "breeze"
+  },
+  "record": {
+    "extraArgs": ["-k", "av1", "-q", "high"]
   }
 }

@@ -1,34 +1,19 @@
 {
     "appearance": {
-        "anim": {
-            "durations": {
-                "scale": 0.3781302170283807
-            }
-        },
-        "font": {
-            "family": {
-                "clock": "Rubik",
-                "material": "Material Symbols Sharp",
-                "mono": "CaskaydiaMono Nerd Font Mono",
-                "sans": "Google Sans Flex"
-            },
-            "size": {
-                "scale": 1
-            }
-        },
+        "deformScale": 0,
         "padding": {
-            "scale": 1
+            "scale": 1.028380634390651
         },
         "rounding": {
-            "scale": 1.0039232053422371
+            "scale": 0.9793823038397331
         },
         "spacing": {
-            "scale": 0.5171118530884808
+            "scale": 0.4980801335559266
         },
         "transparency": {
-            "base": 0.8981636060100168,
-            "enabled": false,
-            "layers": 0.825542570951586
+            "base": 0.8481532147742818,
+            "enabled": true,
+            "layers": 0.5020519835841313
         }
     },
     "background": {
@@ -67,9 +52,10 @@
         "clock": {
             "background": false,
             "showDate": true,
-            "showIcon": false
+            "showIcon": false,
+            "showSeconds": false
         },
-        "dragThreshold": 75,
+        "dragThreshold": 20,
         "entries": [
             {
                 "enabled": true,
@@ -110,7 +96,7 @@
         ],
         "excludedScreens": [
         ],
-        "persistent": true,
+        "persistent": false,
         "popouts": {
             "activeWindow": false,
             "statusIcons": true,
@@ -122,18 +108,38 @@
             "workspaces": true
         },
         "showOnHover": true,
-        "status": {
-            "showAudio": true,
-            "showBattery": false,
-            "showBluetooth": false,
-            "showKbLayout": false,
-            "showLockStatus": true,
-            "showMicrophone": true,
-            "showNetwork": false,
-            "showWifi": false
-        },
+        "statusIcons": [
+            {
+                "enabled": true,
+                "id": "lockStatus"
+            },
+            {
+                "enabled": true,
+                "id": "audio"
+            },
+            {
+                "enabled": true,
+                "id": "microphone"
+            },
+            {
+                "enabled": false,
+                "id": "kbLayout"
+            },
+            {
+                "enabled": true,
+                "id": "network"
+            },
+            {
+                "enabled": true,
+                "id": "bluetooth"
+            },
+            {
+                "enabled": true,
+                "id": "battery"
+            }
+        ],
         "tray": {
-            "background": false,
+            "background": true,
             "compact": true,
             "hiddenIcons": [
             ],
@@ -144,40 +150,56 @@
         "workspaces": {
             "activeIndicator": true,
             "activeLabel": "󰮯",
-            "activeTrail": false,
-            "capitalisation": "preserve",
+            "activeTrail": true,
+            "capitalisation": "Preserve",
+            "displayType": "Text",
             "label": "  ",
-            "maxWindowIcons": 0,
+            "maxWindowIcons": 5,
             "occupiedBg": true,
             "occupiedLabel": "󰮯",
-            "perMonitorWorkspaces": true,
             "showWindows": true,
             "showWindowsOnSpecialWorkspaces": true,
             "shown": 5,
             "specialWorkspaceIcons": [
                 {
+                    "flags": "",
                     "icon": "sports_esports",
-                    "name": "steam"
+                    "name": "steam",
+                    "regex": ""
+                },
+                {
+                    "flags": "",
+                    "icon": "star",
+                    "name": "special",
+                    "regex": ""
+                },
+                {
+                    "flags": "",
+                    "icon": "sports_esports",
+                    "name": "gaming",
+                    "regex": ""
                 }
             ],
             "windowIcons": [
                 {
+                    "flags": "",
                     "icon": "sports_esports",
+                    "name": "",
                     "regex": "steam(_app_(default|[0-9]+))?"
                 }
             ]
         }
     },
     "border": {
-        "rounding": 4,
-        "thickness": 4
+        "rounding": 0,
+        "thickness": 0
     },
     "dashboard": {
-        "dragThreshold": 50,
+        "dragThreshold": 15,
         "enabled": true,
         "mediaUpdateInterval": 500,
         "performance": {
-            "showBattery": true,
+            "showBattery": false,
             "showCpu": true,
             "showGpu": true,
             "showMemory": true,
@@ -185,6 +207,7 @@
             "showStorage": true
         },
         "resourceUpdateInterval": 1000,
+        "showClockSeconds": false,
         "showOnHover": true
     },
     "general": {
@@ -206,12 +229,14 @@
             "criticalLevel": 3,
             "warnLevels": [
                 {
+                    "critical": false,
                     "icon": "battery_android_frame_2",
                     "level": 20,
                     "message": "You might want to plug in a charger",
                     "title": "Low battery"
                 },
                 {
+                    "critical": false,
                     "icon": "battery_android_frame_1",
                     "level": 10,
                     "message": "You should probably plug in a charger <b>now</b>",
@@ -231,57 +256,38 @@
             "lockBeforeSleep": true,
             "timeouts": [
                 {
+                    "enabled": true,
                     "idleAction": "lock",
+                    "inhibitWhenAudio": false,
+                    "inhibitWhenCharging": false,
+                    "respectInhibitors": true,
                     "timeout": 180
                 },
                 {
-                    "idleAction": "hyprctl dispatch dpms off",
-                    "returnAction": "hyprctl dispatch dpms on",
-                    "timeout": 480
+                    "enabled": true,
+                    "idleAction": "dpms off",
+                    "inhibitWhenAudio": false,
+                    "inhibitWhenCharging": false,
+                    "respectInhibitors": true,
+                    "returnAction": "dpms on",
+                    "timeout": 300
                 },
                 {
+                    "enabled": true,
                     "idleAction": [
-                        "systemctl",
-                        "suspend"
+                        "suspendThenHibernate"
                     ],
+                    "inhibitWhenAudio": false,
+                    "inhibitWhenCharging": false,
+                    "respectInhibitors": true,
                     "timeout": 600
-                },
-                {
-                    "idleAction": [
-                        "systemctl",
-                        "hibernate"
-                    ],
-                    "timeout": 900
                 }
             ]
         },
         "logo": ""
     },
     "launcher": {
-        "actionPrefix": ">",
         "actions": [
-            {
-                "command": [
-                    "autocomplete",
-                    "calc"
-                ],
-                "dangerous": false,
-                "description": "Do simple math equations (powered by Qalc)",
-                "enabled": true,
-                "icon": "calculate",
-                "name": "Calculator"
-            },
-            {
-                "command": [
-                    "autocomplete",
-                    "scheme"
-                ],
-                "dangerous": false,
-                "description": "Change the current colour scheme",
-                "enabled": true,
-                "icon": "palette",
-                "name": "Scheme"
-            },
             {
                 "command": [
                     "autocomplete",
@@ -292,28 +298,6 @@
                 "enabled": true,
                 "icon": "image",
                 "name": "Wallpaper"
-            },
-            {
-                "command": [
-                    "autocomplete",
-                    "variant"
-                ],
-                "dangerous": false,
-                "description": "Change the current scheme variant",
-                "enabled": true,
-                "icon": "colors",
-                "name": "Variant"
-            },
-            {
-                "command": [
-                    "autocomplete",
-                    "transparency"
-                ],
-                "dangerous": false,
-                "description": "Change shell transparency",
-                "enabled": false,
-                "icon": "opacity",
-                "name": "Transparency"
             },
             {
                 "command": [
@@ -354,7 +338,7 @@
                     "systemctl",
                     "poweroff"
                 ],
-                "dangerous": false,
+                "dangerous": true,
                 "description": "Shutdown the system",
                 "enabled": true,
                 "icon": "power_settings_new",
@@ -365,7 +349,7 @@
                     "systemctl",
                     "reboot"
                 ],
-                "dangerous": false,
+                "dangerous": true,
                 "description": "Restart the system",
                 "enabled": true,
                 "icon": "cached",
@@ -377,7 +361,7 @@
                     "terminate-user",
                     ""
                 ],
-                "dangerous": false,
+                "dangerous": true,
                 "description": "Log out of the current session",
                 "enabled": true,
                 "icon": "exit_to_app",
@@ -404,6 +388,19 @@
                 "enabled": true,
                 "icon": "bedtime",
                 "name": "Sleep"
+            },
+            {
+                "command": [
+                    "caelestia",
+                    "shell",
+                    "nexus",
+                    "open"
+                ],
+                "dangerous": false,
+                "description": "Configure the shell",
+                "enabled": true,
+                "icon": "settings",
+                "name": "Settings"
             }
         ],
         "dragThreshold": 50,
@@ -413,17 +410,10 @@
         ],
         "hiddenApps": [
         ],
-        "maxShown": 7,
+        "maxShown": 9,
         "maxWallpapers": 9,
         "showOnHover": false,
         "specialPrefix": "@",
-        "useFuzzy": {
-            "actions": false,
-            "apps": true,
-            "schemes": false,
-            "variants": false,
-            "wallpapers": false
-        },
         "vimKeybinds": false
     },
     "lock": {
@@ -432,12 +422,16 @@
         "maxFprintTries": 3,
         "recolourLogo": true
     },
+    "nexus": {
+        "networkRescanInterval": 60000
+    },
     "notifs": {
         "actionOnClick": false,
         "clearThreshold": 0.3,
-        "defaultExpireTimeout": 3000,
+        "defaultExpireTimeout": 4000,
         "expandThreshold": 20,
         "expire": true,
+        "fullscreen": "On",
         "groupPreviewNum": 3,
         "openExpanded": true
     },
@@ -456,9 +450,11 @@
     "services": {
         "audioIncrement": 0.1,
         "brightnessIncrement": 0.1,
+        "clockFormat": "TwelveHour",
+        "dataUnits": "Decimal",
         "defaultPlayer": "Spotify",
-        "gpuType": "NVIDIA",
-        "lyricsBackend": "NetEase",
+        "gpuType": "Nvidia",
+        "lyricsBackend": "Auto",
         "maxVolume": 1,
         "playerAliases": [
             {
@@ -466,31 +462,26 @@
                 "to": "YT Music"
             }
         ],
-        "showLyrics": false,
+        "sensorUnits": "Celsius",
         "smartScheme": true,
-        "useFahrenheit": false,
-        "useFahrenheitPerformance": false,
-        "useTwelveHourClock": true,
         "visualiserBars": 64,
-        "weatherLocation": "Subang Jaya"
+        "weatherLocation": "Subang Jaya",
+        "weatherUnits": "Celsius"
     },
     "session": {
         "commands": {
             "hibernate": [
-                "systemctl",
                 "hibernate"
             ],
             "logout": [
-                "loginctl",
-                "terminate-session",
-                ""
+                "logout"
             ],
             "reboot": [
-                "systemctl",
+                "/usr/bin/systemctl",
                 "reboot"
             ],
             "shutdown": [
-                "systemctl",
+                "/usr/bin/systemctl",
                 "poweroff"
             ]
         },
@@ -505,7 +496,7 @@
         "vimKeybinds": false
     },
     "sidebar": {
-        "dragThreshold": 80,
+        "dragThreshold": 5,
         "enabled": true
     },
     "utilities": {
@@ -555,14 +546,55 @@
             "vpnChanged": true
         },
         "vpn": {
-            "enabled": false,
+            "enabled": true,
             "provider": [
                 {
-                    "displayName": "Wireguard (Your VPN)",
-                    "interface": "your-connection-name",
-                    "name": "wireguard"
+                    "connectCmd": [
+                    ],
+                    "disconnectCmd": [
+                    ],
+                    "displayName": "Tailscale",
+                    "enabled": true,
+                    "id": "vpn-msseuj45-51730",
+                    "interface": "",
+                    "name": "tailscale"
+                },
+                {
+                    "connectCmd": [
+                        "systemctl",
+                        "start",
+                        "openfortivpn@hddg.service"
+                    ],
+                    "disconnectCmd": [
+                        "systemctl",
+                        "stop",
+                        "openfortivpn@hddg.service"
+                    ],
+                    "displayName": "HDDG",
+                    "enabled": false,
+                    "id": "vpn-msu6na5f-2m7u1",
+                    "interface": "ppp0",
+                    "name": "hddg"
+                },
+                {
+                    "connectCmd": [
+                        "systemctl",
+                        "start",
+                        "openfortivpn@hq.service"
+                    ],
+                    "disconnectCmd": [
+                        "systemctl",
+                        "stop",
+                        "openfortivpn@hq.service"
+                    ],
+                    "displayName": "Berhad",
+                    "enabled": false,
+                    "id": "vpn-msu6nwcz-qwu3",
+                    "interface": "ppp0",
+                    "name": "berhad"
                 }
-            ]
+            ],
+            "selectedProvider": ""
         }
     }
 }

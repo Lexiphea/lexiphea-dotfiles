@@ -36,10 +36,10 @@ DOTFILES_DIR="$HOME/.dotfiles"
 print_info "Setting up dotfiles repository..."
 if [ ! -d "$DOTFILES_DIR" ]; then
     print_info "Cloning dotfiles repository..."
-    git clone https://github.com/Lexiphea/lexiphea-dotfiles "$DOTFILES_DIR"
+    git clone --recurse-submodules https://github.com/Lexiphea/lexiphea-dotfiles "$DOTFILES_DIR"
 else
     print_info "Updating dotfiles repository..."
-    cd "$DOTFILES_DIR" && git pull
+    cd "$DOTFILES_DIR" && git pull --recurse-submodules
 fi
 
 # Install required packages
@@ -50,20 +50,38 @@ else
     print_warn "install-packages.sh not found, skipping package installation"
 fi
 
-# Install Stow if missing
-if ! command -v stow &> /dev/null; then
-    print_info "Installing stow..."
-    sudo pacman -Syu --noconfirm stow
-fi
+# Symlink $1 to $2, moving any existing non-symlink to $2.bak
+link() {
+    if [ -e "$2" ] && [ ! -L "$2" ]; then
+        print_warn "Backing up $2 to $2.bak"
+        mv "$2" "$2.bak"
+    fi
+    ln -sfn "$1" "$2"
+}
 
-# Remove existing configs to avoid conflicts (backup first if needed)
-print_info "Cleaning up existing configs..."
-rm -rf "$HOME/.config/hypr" "$HOME/.config/kitty"  # Add more as needed
+print_info "Linking configs into ~/.config..."
+for dir in caelestia cava fastfetch fish gtk-3.0 gtk-4.0 hypr kitty qt5ct qt6ct yazi; do
+    link "$DOTFILES_DIR/$dir" "$HOME/.config/$dir"
+done
 
-# Symlink via Stow
-print_info "Creating symlinks via Stow..."
-cd "$DOTFILES_DIR"
-stow hypr kitty  # Add other packages like waybar, etc.
+mkdir -p "$HOME/.config/xdg-desktop-portal" "$HOME/.config/systemd/user"
+link "$DOTFILES_DIR/xdg-desktop-portal/hyprland-portals.conf" "$HOME/.config/xdg-desktop-portal/hyprland-portals.conf"
+for unit in "$DOTFILES_DIR"/systemd/user/*; do
+    link "$unit" "$HOME/.config/systemd/user/$(basename "$unit")"
+done
+
+# The binary reads its templates from caelestia-cli/src/caelestia/data, so it stays in the repo
+print_info "Installing the caelestia CLI..."
+cargo build --release --manifest-path "$DOTFILES_DIR/caelestia-cli/rs/Cargo.toml"
+mkdir -p "$HOME/.local/bin"
+link "$DOTFILES_DIR/caelestia-cli/rs/target/release/caelestia" "$HOME/.local/bin/caelestia"
+# Rebuild the binary whenever a pull changes caelestia-cli/rs
+link "$DOTFILES_DIR/caelestia-cli/rs/post-merge" "$DOTFILES_DIR/.git/hooks/post-merge"
+
+print_info "Enabling user services..."
+systemctl --user daemon-reload
+systemctl --user enable caelestia-shell.service openrgb-apply-profile.service tailscale-systray.service
+systemctl --user enable --now vicinae.service
 
 print_info "Dotfiles setup completed!"
 print_info "Reload Hyprland with: hyprctl reload"

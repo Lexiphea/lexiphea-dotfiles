@@ -1,0 +1,48 @@
+# Dependencies of the caelestia shell in ~/.dotfiles/caelestia-shell, which is built from source.
+# After changing the list, bump pkgrel and reinstall with `makepkg -si` in this folder. Not `yay -B`: it runs
+# `git reset --hard` on the dotfiles repo and wipes uncommitted changes
+
+pkgname=caelestia-shell-deps
+pkgver=1
+pkgrel=1
+pkgdesc='Dependencies of the caelestia shell in ~/.dotfiles'
+arch=(any)
+depends=(
+    caelestia-cli-deps
+    quickshell-git
+    hyprland
+    qt6-base
+    qt6-declarative
+    qt6-imageformats      # The image cache is WebP
+    libpipewire
+    aubio
+    libcava
+    fftw
+    ddcutil
+    brightnessctl
+    networkmanager
+    lm_sensors
+    power-profiles-daemon
+    upower
+    bluez
+    libxml2               # xmllint, for the keyboard layout popout
+    swappy                # Screenshot editing
+    fish
+    ttf-material-symbols-variable
+    ttf-rubik-vf
+    ttf-cascadia-code-nerd
+    # Building
+    cmake
+    ninja
+    pkgconf
+    clang
+    qt6-shadertools
+)
+optdepends=(
+    'clazy: the compiler the .envrc prefers'
+    'soulver-cpp-git: launcher calculator'
+    'swift-bin: launcher calculator'
+    'nvidia-utils: NVIDIA GPU stats'
+    'asdbctl: Apple Studio Display brightness'
+    'ttf-google-sans-flex-variable: the default UI font'
+)

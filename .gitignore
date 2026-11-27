@@ -1,5 +1,6 @@
 adhoc/*
 hypr/scheme/current.conf
+hypr/scheme/current.lua
 hypr/gtk-4.0
 gtk-3.0/*
 gtk-4.0/*
@@ -7,6 +8,5 @@ qt5ct/*
 qt6ct/*
 .vscode
 .cursor
-hypr/scheme/current.conf
 cava/config
-caelestia-cli-patches/__pycache__/*
+fish/fish_variables
