@@ -35,6 +35,8 @@ PACMAN_PACKAGES=(
     jq
     inotify-tools
     vlc
+    mpv
+    pavucontrol
     thunar
     thunar-archive-plugin
     steam
@@ -69,7 +71,8 @@ AUR_PACKAGES=(
     wtype-git
     zen-browser-bin
     bibata-cursor-theme-bin
-    vicinae-bin
+    qtengine
+    darkly-bin
     input-remapper-git
     zapfast-bin
 )

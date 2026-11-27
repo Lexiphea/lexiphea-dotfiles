@@ -60,11 +60,12 @@ link() {
 }
 
 print_info "Linking configs into ~/.config..."
-for dir in caelestia cava fastfetch fish gtk-3.0 gtk-4.0 hypr kitty qt5ct qt6ct yazi; do
+for dir in caelestia cava fastfetch fish gtk-3.0 gtk-4.0 hypr kitty yazi; do
     link "$DOTFILES_DIR/$dir" "$HOME/.config/$dir"
 done
 
-mkdir -p "$HOME/.config/xdg-desktop-portal" "$HOME/.config/systemd/user"
+mkdir -p "$HOME/.config/quickshell" "$HOME/.config/xdg-desktop-portal" "$HOME/.config/systemd/user"
+link "$DOTFILES_DIR/caelestia-shell" "$HOME/.config/quickshell/caelestia"
 link "$DOTFILES_DIR/xdg-desktop-portal/hyprland-portals.conf" "$HOME/.config/xdg-desktop-portal/hyprland-portals.conf"
 for unit in "$DOTFILES_DIR"/systemd/user/*; do
     link "$unit" "$HOME/.config/systemd/user/$(basename "$unit")"
@@ -81,7 +82,6 @@ link "$DOTFILES_DIR/caelestia-cli/rs/post-merge" "$DOTFILES_DIR/.git/hooks/post-
 print_info "Enabling user services..."
 systemctl --user daemon-reload
 systemctl --user enable caelestia-shell.service openrgb-apply-profile.service tailscale-systray.service
-systemctl --user enable --now vicinae.service
 
 print_info "Dotfiles setup completed!"
 print_info "Reload Hyprland with: hyprctl reload"
