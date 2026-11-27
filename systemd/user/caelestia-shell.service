@@ -10,16 +10,14 @@ Environment=CAELESTIA_LIB_DIR=%h/.dotfiles/caelestia-shell/build/lib
 Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin
 # Both monitors are on the NVIDIA card; without this GLVND also loads Mesa and LLVM (~80 MB)
 Environment=__EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json
-# The video backend probes VA-API and Vulkan, which would otherwise pick the AMD iGPU's drivers and load Mesa and
-# LLVM the same way (~115 MB). The service doesn't get Hyprland's env, so LIBVA_DRIVER_NAME has to be set here too
-Environment=LIBVA_DRIVER_NAME=nvidia
+# The video backend probes Vulkan, which would otherwise pick the AMD iGPU's driver and load Mesa and LLVM the same
+# way (~115 MB). VA-API gets LIBVA_DRIVER_NAME from Hyprland's env
 Environment=VK_DRIVER_FILES=/usr/share/vulkan/icd.d/nvidia_icd.json
 # Quickshell's jemalloc defaults to 4 arenas per CPU, and each holds on to memory its threads freed. A few arenas
 # share that across the shell's threads instead (~190 MB less heap) without slowing it down
 Environment=MALLOC_CONF=narenas:4
 MemoryTHP=disable
 Type=simple
-ExecStartPre=-/usr/bin/qs -c caelestia kill
 ExecStart=/usr/bin/qs -c caelestia -n
 Restart=always
 RestartSec=1

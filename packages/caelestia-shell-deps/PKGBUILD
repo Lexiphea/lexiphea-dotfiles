@@ -4,7 +4,7 @@
 
 pkgname=caelestia-shell-deps
 pkgver=1
-pkgrel=1
+pkgrel=2
 pkgdesc='Dependencies of the caelestia shell in ~/.dotfiles'
 arch=(any)
 depends=(
@@ -14,10 +14,13 @@ depends=(
     qt6-base
     qt6-declarative
     qt6-imageformats      # The image cache is WebP
+    qt6-multimedia        # Video wallpapers
+    qt6-multimedia-ffmpeg
     libpipewire
     aubio
     libcava
     fftw
+    libjpeg-turbo
     ddcutil
     brightnessctl
     networkmanager
