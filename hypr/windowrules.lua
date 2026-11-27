@@ -10,21 +10,6 @@ local workspace_rules = {
     { workspace = "special:gaming", monitor = gaming_monitor, no_shadow = true, layout = "master" },
 }
 
-local layer_rules = {
-    {
-        name = "vicinae-blur",
-        match = { namespace = "vicinae" },
-        blur = true,
-        ignore_alpha = 0,
-    },
-
-    {
-        name = "vicinae-no-animation",
-        match = { namespace = "vicinae" },
-        no_anim = true,
-    }
-}
-
 local window_rules = {
     {
         name = "kitty_tile_rule",
@@ -74,22 +59,8 @@ local window_rules = {
     },
 }
 
--- Keep Caelestia's idle lock/DPMS timers from interrupting headless mode.
--- Needs at least one mapped window, e.g. Steam.
-if headless_on then
-    table.insert(window_rules, {
-        name = "headless_awake",
-        match = { class = ".*" },
-        idle_inhibit = "always",
-    })
-end
-
 for _, rule in ipairs(workspace_rules) do
     hl.workspace_rule(rule)
-end
-
-for _, rule in ipairs(layer_rules) do
-    hl.layer_rule(rule)
 end
 
 for _, rule in ipairs(window_rules) do

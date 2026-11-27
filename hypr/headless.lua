@@ -7,24 +7,38 @@ local marker = ("%s/hypr/%s/headless"):format(
     os.getenv("HYPRLAND_INSTANCE_SIGNATURE")
 )
 
-function M.active()
+local idle_inhibitor = "qs -c caelestia ipc call idleInhibitor "
+
+-- Returns the marker's contents, or nil when headless mode is off.
+local function read_marker()
     local file = io.open(marker, "r")
     if not file then
-        return false
+        return nil
     end
+    local text = file:read("a")
     file:close()
-    return true
+    return text
 end
 
+function M.active()
+    return read_marker() ~= nil
+end
+
+-- Keeps Caelestia's idle inhibitor on while headless. If headless mode is what turned it on, the
+-- marker says "inhibit" and leaving turns it off again; otherwise it's left as the user had it.
 -- monitors.lua and windowrules.lua read active() on reload.
 function M.toggle()
-    if M.active() then
+    local contents = read_marker()
+    if contents then
+        local release = contents:find("inhibit") and " && " .. idle_inhibitor .. "disable" or ""
         os.remove(marker)
         -- Restore the physical outputs before removing the last remaining one.
-        hl.exec_cmd("hyprctl reload && hyprctl output remove " .. M.output)
+        hl.exec_cmd("hyprctl reload && hyprctl output remove " .. M.output .. release)
     else
         io.open(marker, "w"):close()
-        hl.exec_cmd("hyprctl output create headless " .. M.output .. " && hyprctl reload")
+        -- `test`, not `[`: exec_cmd reads a leading [...] as window rules.
+        hl.exec_cmd(("test \"$(%sisEnabled)\" = true || { %senable && echo inhibit > '%s'; };"
+            .. " hyprctl output create headless %s && hyprctl reload"):format(idle_inhibitor, idle_inhibitor, marker, M.output))
     end
 end
 

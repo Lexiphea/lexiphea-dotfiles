@@ -22,8 +22,6 @@ local envs = {
     XDG_SESSION_DESKTOP = "Hyprland",
     XDG_SESSION_TYPE = "wayland",
 
-    HYPRSHOT_DIR = "~/Pictures/Screenshots",
-
     HYPRCURSOR_THEME = "Bibata-Modern-Ice",
     HYPRCURSOR_SIZE = "24",
 
@@ -31,6 +29,8 @@ local envs = {
     XCURSOR_SIZE = "24",
 
     BROWSER = vars.browser,
+    -- Terminals get nvim from fish
+    EDITOR = "zeditor --wait",
 }
 
 for key, value in pairs(envs) do
