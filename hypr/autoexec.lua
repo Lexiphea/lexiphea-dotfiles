@@ -9,7 +9,7 @@ local startup_commands = {
     -- that output's refresh rate. Re-adding DP-2 announces it after DP-1, so the shell animates at 280Hz.
     "hyprctl eval 'hl.monitor({ output = \"DP-2\", disabled = true })' && hyprctl reload;"
         .. " dbus-update-activation-environment --systemd --all"
-        .. " && systemctl --user start hyprland-session.target xdg-desktop-portal.service hyprpolkitagent caelestia-shell.service",
+        .. " && systemctl --user start hyprland-session.target xdg-desktop-portal.service",
     "/usr/lib/pam_kwallet_init",
     "[workspace 1 silent] " .. vars.browser,
     "[workspace 6 silent] vesktop",

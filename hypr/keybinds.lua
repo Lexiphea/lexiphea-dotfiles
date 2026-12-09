@@ -8,6 +8,7 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(vars.fileManager))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(vars.ide))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind("ALT + SPACE", hl.dsp.global("caelestia:launcher"))
+hl.bind("Alt_R", hl.dsp.global("anomaly.hex:dictation"), { ignore_mods = true })
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 
