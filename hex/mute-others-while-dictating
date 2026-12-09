@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Mute every other app's mic stream while Hex is dictating, so Discord or a
+# meeting doesn't hear you. Hex only opens its "hex" stream while recording.
+
+set_others() {
+    pactl -f json list source-outputs \
+        | jq -r '.[] | select(.properties["application.name"] != "hex") | .index' \
+        | xargs -r -I{} pactl set-source-output-mute {} "$1"
+}
+
+hex_on() {
+    pactl -f json list source-outputs \
+        | jq -e 'any(.[]; .properties["application.name"] == "hex")' >/dev/null
+}
+
+on=0
+pactl subscribe | grep --line-buffered "source-output" | while read -r _; do
+    if hex_on; then
+        set_others 1
+        on=1
+    elif ((on)); then
+        set_others 0
+        on=0
+    fi
+done

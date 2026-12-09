@@ -1,0 +1,12 @@
+[Unit]
+Description=Mute other apps' mic while Hex is dictating
+PartOf=graphical-session.target
+After=graphical-session.target pipewire-pulse.service
+
+[Service]
+ExecStart=%h/.dotfiles/hex/mute-others-while-dictating
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target

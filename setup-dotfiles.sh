@@ -90,7 +90,7 @@ sudo systemctl restart ratbagd.service
 
 print_info "Enabling user services..."
 systemctl --user daemon-reload
-systemctl --user enable caelestia-shell.service openrgb-apply-profile.service tailscale-systray.service hex.service hyprpolkitagent.service
+systemctl --user enable caelestia-shell.service openrgb-apply-profile.service tailscale-systray.service hex.service hex-mute-others.service hyprpolkitagent.service
 
 print_info "Dotfiles setup completed!"
 print_info "Reload Hyprland with: hyprctl reload"
