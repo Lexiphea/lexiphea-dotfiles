@@ -76,6 +76,8 @@ AUR_PACKAGES=(
     input-remapper-git
     zapfast-bin
     hex-bin
+    libratbag-git
+    piper-git
 )
 
 # Function to print colored messages
