@@ -81,7 +81,7 @@ link "$DOTFILES_DIR/caelestia-cli/rs/post-merge" "$DOTFILES_DIR/.git/hooks/post-
 
 print_info "Enabling user services..."
 systemctl --user daemon-reload
-systemctl --user enable caelestia-shell.service openrgb-apply-profile.service tailscale-systray.service
+systemctl --user enable caelestia-shell.service openrgb-apply-profile.service tailscale-systray.service hex.service hyprpolkitagent.service
 
 print_info "Dotfiles setup completed!"
 print_info "Reload Hyprland with: hyprctl reload"

@@ -75,6 +75,7 @@ AUR_PACKAGES=(
     darkly-bin
     input-remapper-git
     zapfast-bin
+    hex-bin
 )
 
 # Function to print colored messages
