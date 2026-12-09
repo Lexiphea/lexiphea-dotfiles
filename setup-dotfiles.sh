@@ -79,6 +79,9 @@ link "$DOTFILES_DIR/caelestia-cli/rs/target/release/caelestia" "$HOME/.local/bin
 # Rebuild the binary whenever a pull changes caelestia-cli/rs
 link "$DOTFILES_DIR/caelestia-cli/rs/post-merge" "$DOTFILES_DIR/.git/hooks/post-merge"
 
+print_info "Enabling system services..."
+sudo systemctl enable --now NetworkManager.service tailscaled.service input-remapper.service
+
 print_info "Enabling user services..."
 systemctl --user daemon-reload
 systemctl --user enable caelestia-shell.service openrgb-apply-profile.service tailscale-systray.service hex.service hyprpolkitagent.service
