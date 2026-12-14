@@ -54,9 +54,7 @@ hl.bind("XF86AudioPause", hl.dsp.global("caelestia:mediaToggle"), { locked = tru
 hl.bind("XF86AudioPlay", hl.dsp.global("caelestia:mediaToggle"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.global("caelestia:mediaPrev"), { locked = true })
 
-hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m region --freeze --clipboard-only --silent"), { locked = true })
-hl.bind("CTRL + Print", hl.dsp.exec_cmd("hyprshot -m window --freeze --clipboard-only --silent"), { locked = true })
-hl.bind("CTRL + SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m output --freeze --clipboard-only --silent"), { locked = true })
+hl.bind("Print", hl.dsp.exec_cmd("hyprscreenshot --ocr eng"), { locked = true })
 
 -- Locked so it still works to switch back while the screens are off or the session is locked.
 hl.bind(mainMod .. " + CTRL + SHIFT + H", require("headless").toggle, { locked = true })

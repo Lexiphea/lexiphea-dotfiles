@@ -13,11 +13,12 @@ NC='\033[0m' # No Color
 
 PACMAN_PACKAGES=(
     hyprland
-    hyprshot
     hyprland-qt-support
     hyprpolkitagent
     hyprutils
     hyprcursor
+    tesseract
+    tesseract-data-eng
     xdg-desktop-portal-hyprland
     xdg-desktop-portal-gtk
     kwallet-pam
@@ -60,6 +61,7 @@ PACMAN_PACKAGES=(
 )
 
 AUR_PACKAGES=(
+    hyprscreenshot
     # AUR dependencies of packages/caelestia-shell-deps, which makepkg can't install itself
     quickshell-git
     libcava
