@@ -9,6 +9,10 @@ local marker = ("%s/hypr/%s/headless"):format(
 
 local idle_inhibitor = "qs -c caelestia ipc call idleInhibitor "
 
+-- Caelestia loses track of its screens when the outputs are swapped (bar and launcher stop drawing),
+-- so restart it once the new outputs are in place. Runs last so the inhibitor IPC still reaches it.
+local restart_shell = "; sleep 1; ~/Scripts/restart_caelestia.sh"
+
 -- Returns the marker's contents, or nil when headless mode is off.
 local function read_marker()
     local file = io.open(marker, "r")
@@ -33,12 +37,12 @@ function M.toggle()
         local release = contents:find("inhibit") and " && " .. idle_inhibitor .. "disable" or ""
         os.remove(marker)
         -- Restore the physical outputs before removing the last remaining one.
-        hl.exec_cmd("hyprctl reload && hyprctl output remove " .. M.output .. release)
+        hl.exec_cmd("hyprctl reload && hyprctl output remove " .. M.output .. release .. restart_shell)
     else
         io.open(marker, "w"):close()
         -- `test`, not `[`: exec_cmd reads a leading [...] as window rules.
         hl.exec_cmd(("test \"$(%sisEnabled)\" = true || { %senable && echo inhibit > '%s'; };"
-            .. " hyprctl output create headless %s && hyprctl reload"):format(idle_inhibitor, idle_inhibitor, marker, M.output))
+            .. " hyprctl output create headless %s && hyprctl reload%s"):format(idle_inhibitor, idle_inhibitor, marker, M.output, restart_shell))
     end
 end
 
