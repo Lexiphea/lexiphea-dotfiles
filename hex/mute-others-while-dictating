@@ -1,21 +1,31 @@
 #!/usr/bin/env bash
 # Mute every other app's mic stream while Hex is dictating, so Discord or a
-# meeting doesn't hear you. Hex only opens its "hex" stream while recording.
+# meeting doesn't hear you.
+#
+# Hex also opens a "hex" mic stream for the whole of a meeting recording, and
+# captures meeting/system audio through pw-record streams named
+# hex-meeting-system-audio-N. So "a hex stream exists" is not "Hex is
+# dictating": ask Hex directly, and never touch its own meeting capture
+# stream. Muting that stream silences meeting notes, and WirePlumber then
+# remembers the mute for every later pw-record stream.
 
 set_others() {
     pactl -f json list source-outputs \
-        | jq -r '.[] | select(.properties["application.name"] != "hex") | .index' \
+        | jq -r '.[]
+            | select(.properties["application.name"] != "hex")
+            | select((.properties["node.name"] // "") | startswith("hex-meeting-system-audio") | not)
+            | .index' \
         | xargs -r -I{} pactl set-source-output-mute {} "$1"
 }
 
-hex_on() {
-    pactl -f json list source-outputs \
-        | jq -e 'any(.[]; .properties["application.name"] == "hex")' >/dev/null
+dictating() {
+    hex status --json 2>/dev/null \
+        | jq -e '.capture.state != "idle"' >/dev/null
 }
 
 on=0
 pactl subscribe | grep --line-buffered "source-output" | while read -r _; do
-    if hex_on; then
+    if dictating; then
         set_others 1
         on=1
     elif ((on)); then
