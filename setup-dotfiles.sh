@@ -73,7 +73,8 @@ done
 
 # The binary reads its templates from caelestia-cli/src/caelestia/data, so it stays in the repo
 print_info "Installing the caelestia CLI..."
-cargo build --release --manifest-path "$DOTFILES_DIR/caelestia-cli/rs/Cargo.toml"
+# From rs/, so Cargo reads rs/.cargo/config.toml
+(cd "$DOTFILES_DIR/caelestia-cli/rs" && cargo static)
 mkdir -p "$HOME/.local/bin"
 link "$DOTFILES_DIR/caelestia-cli/rs/target/release/caelestia" "$HOME/.local/bin/caelestia"
 # Rebuild the binary whenever a pull changes caelestia-cli/rs
