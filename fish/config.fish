@@ -5,7 +5,7 @@ if status is-interactive
 end
 
 set -gx EDITOR nvim
-# uv tools, including the vendored caelestia CLI
+# uv tools and the caelestia CLI
 fish_add_path -g ~/.local/bin
 
 # Use the system CA store instead of Node's bundled roots (eMudhra intermediate CA compromise, Oct 2026)
