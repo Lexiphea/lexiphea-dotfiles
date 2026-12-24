@@ -79,13 +79,7 @@ link "$DOTFILES_DIR/bygones-cli/target/caelestia" "$HOME/.local/bin/caelestia"
 link "$DOTFILES_DIR/bygones-cli/post-merge" "$DOTFILES_DIR/.git/hooks/post-merge"
 
 print_info "Enabling system services..."
-sudo systemctl enable --now NetworkManager.service tailscaled.service input-remapper.service
-# ratbagd only starts on D-Bus demand and exits after 20 min idle; keep it running from boot
-sudo mkdir -p /etc/systemd/system/ratbagd.service.d
-printf '[Service]\nRestart=always\n' | sudo tee /etc/systemd/system/ratbagd.service.d/keep-running.conf > /dev/null
-sudo systemctl daemon-reload
-sudo systemctl add-wants multi-user.target ratbagd.service
-sudo systemctl restart ratbagd.service
+sudo systemctl enable --now NetworkManager.service tailscaled.service
 
 print_info "Enabling user services..."
 systemctl --user daemon-reload

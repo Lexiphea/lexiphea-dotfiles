@@ -1,6 +1,6 @@
 local M = {
     terminal = "kitty",
-    fileManager = "thunar",
+    fileManager = "luciole",
     ide = "zeditor",
     browser = "zen-browser",
     mainMod = "SUPER",

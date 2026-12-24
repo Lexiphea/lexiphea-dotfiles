@@ -76,11 +76,8 @@ AUR_PACKAGES=(
     bibata-cursor-theme-bin
     qtengine
     darkly-bin
-    input-remapper-git
     zapfast-bin
     hex-bin
-    libratbag-git
-    piper-git
 )
 
 # Function to print colored messages
