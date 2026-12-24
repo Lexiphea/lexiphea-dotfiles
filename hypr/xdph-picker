@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Screen-share picker for xdg-desktop-portal-hyprland (see xdph.conf).
-# `caelestia record` leaves its target in a request file: `window:<hyprctl address>` or
+# `bygones record` leaves its target in a request file: `window:<hyprctl address>` or
 # `workspace:<name>`. Answer that without a popup; anything else gets the normal picker.
 
-req="${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/record/portal-target"
+req="${XDG_STATE_HOME:-$HOME/.local/state}/bygones/record/portal-target"
 [[ -f $req ]] || exec hyprland-share-picker "$@"
 target=$(<"$req")
 rm -f "$req"
@@ -36,5 +36,5 @@ workspace:*)
     done
     ;;
 esac
-echo "caelestia: $target is not shareable" >&2
+echo "bygones: $target is not shareable" >&2
 exit 1

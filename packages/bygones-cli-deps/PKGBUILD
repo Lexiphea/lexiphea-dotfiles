@@ -7,8 +7,6 @@ pkgver=1
 pkgrel=1
 pkgdesc='Dependencies of the bygones CLI in ~/.dotfiles'
 arch=(any)
-conflicts=(caelestia-cli-deps) # Its old name
-replaces=(caelestia-cli-deps)
 depends=(
     blood-lang-bin        # Builds the binary, with clang
     clang

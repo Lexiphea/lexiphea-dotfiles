@@ -61,9 +61,8 @@ PACMAN_PACKAGES=(
 
 AUR_PACKAGES=(
     hyprscreenshot
-    # AUR dependencies of packages/bygones-cli-deps and caelestia-shell-deps, which makepkg can't install itself
+    # AUR dependencies of packages/bygones-cli-deps, which makepkg can't install itself
     blood-lang-bin
-    quickshell-git
     libcava
     ttf-rubik-vf
     spicetify-cli
@@ -140,12 +139,10 @@ else
     print_warn "No AUR packages to install"
 fi
 
-# Dependencies of the CLI and of the old Quickshell version. The CLI's goes first since the other depends on it
+# Dependencies of the CLI
 print_info "Installing dependency packages..."
-for pkg in bygones-cli-deps caelestia-shell-deps; do
-    # makepkg, since yay -B runs `git reset --hard` on this repo
-    (cd "$(dirname "$(realpath "$0")")/packages/$pkg" && makepkg -si --noconfirm --needed)
-done
+# makepkg, since yay -B runs `git reset --hard` on this repo
+(cd "$(dirname "$(realpath "$0")")/packages/bygones-cli-deps" && makepkg -si --noconfirm --needed)
 
 # The shell, which isn't published yet, so its folder has to be here already
 if [ -d "$HOME/.dotfiles/bygones-shell/arch" ]; then

@@ -71,20 +71,15 @@ for unit in "$DOTFILES_DIR"/systemd/user/*; do
 done
 
 # bygones-shell's package has the service. This adds what is for this PC only
-mkdir -p "$HOME/.config/systemd/user/caelestia-shell.service.d"
-link "$DOTFILES_DIR/systemd/caelestia-shell.conf" "$HOME/.config/systemd/user/caelestia-shell.service.d/50-this-pc.conf"
+mkdir -p "$HOME/.config/systemd/user/bygones-shell.service.d"
+link "$DOTFILES_DIR/systemd/bygones-shell.conf" "$HOME/.config/systemd/user/bygones-shell.service.d/50-this-pc.conf"
 
 # The binary reads its templates from cli/src/data, so it stays in the repo
 print_info "Installing the bygones CLI..."
 "$DOTFILES_DIR/cli/build"
 mkdir -p "$HOME/.local/bin"
 link "$DOTFILES_DIR/cli/target/bygones" "$HOME/.local/bin/bygones"
-# Quickshell and older scripts still use the old name, for the command and its folders
-link bygones "$HOME/.local/bin/caelestia"
-for dir in .config .local/state .cache; do
-    mkdir -p "$HOME/$dir/bygones"
-    link bygones "$HOME/$dir/caelestia"
-done
+mkdir -p "$HOME"/{.config,.local/state,.cache}/bygones
 # Rebuild the binary whenever a pull changes cli
 link "$DOTFILES_DIR/cli/post-merge" "$DOTFILES_DIR/.git/hooks/post-merge"
 
@@ -93,7 +88,7 @@ sudo systemctl enable --now NetworkManager.service tailscaled.service
 
 print_info "Enabling user services..."
 systemctl --user daemon-reload
-systemctl --user enable caelestia-shell.service || print_warn "bygones-shell is not installed"
+systemctl --user enable bygones-shell.service || print_warn "bygones-shell is not installed"
 systemctl --user enable openrgb-apply-profile.service tailscale-systray.service hex.service hex-mute-others.service hyprpolkitagent.service
 
 print_info "Dotfiles setup completed!"

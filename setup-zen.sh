@@ -7,11 +7,11 @@ function usage() {
     cat <<'EOF'
 Usage: setup-zen.sh <profile-name>
 
-This script helps wiring your Zen Browser profile to the Caelestia resources.
+This script helps wiring your Zen Browser profile to the Bygones resources.
 Steps performed:
  1. Reminds you to install Zen Browser manually.
  2. Symlinks zen/userChrome.css into ~/.zen/<profile>/chrome/.
- 3. Installs the native messaging host by writing the manifest with the Caelestia
+ 3. Installs the native messaging host by writing the manifest with the Bygones
      library path and linking the helper script.
 
 Arguments:
@@ -63,7 +63,7 @@ ln -sf "$ZEN_DIR/userChrome.css" "$PROFILE_DIR/chrome/userChrome.css"
 echo "Linked userChrome.css into $PROFILE_DIR/chrome/"
 
 DEST_MANIFEST="$HOME/.mozilla/native-messaging-hosts/caelestiafox.json"
-DEST_LIB="$HOME/.local/lib/caelestia"
+DEST_LIB="$HOME/.local/lib/bygones"
 mkdir -p "$(dirname "$DEST_MANIFEST")" "$DEST_LIB"
 
 sed "s|{{ \$lib }}|$DEST_LIB|" "$ZEN_DIR/native_app/manifest.json" > "$DEST_MANIFEST"
