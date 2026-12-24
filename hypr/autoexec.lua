@@ -15,7 +15,6 @@ local startup_commands = {
     "[workspace 6 silent] vesktop",
     "[workspace 6 silent] zapfast",
     "easyeffects --gapplication-service",
-    "mhub-gui --tray",
 }
 
 hl.on("hyprland.start", function()
