@@ -144,13 +144,12 @@ print_info "Installing dependency packages..."
 # makepkg, since yay -B runs `git reset --hard` on this repo
 (cd "$(dirname "$(realpath "$0")")/packages/bygones-cli-deps" && makepkg -si --noconfirm --needed)
 
-# The shell, which isn't published yet, so its folder has to be here already
-if [ -d "$HOME/.dotfiles/bygones-shell/arch" ]; then
-    print_info "Installing bygones-shell..."
-    (cd "$HOME/.dotfiles/bygones-shell/arch" && makepkg -fsi --noconfirm)
-else
-    print_warn "There is no bygones-shell folder, skipping the desktop shell"
-fi
+# The desktop shell, a private repo, so this needs GitHub access
+print_info "Installing bygones-shell..."
+SHELL_DIR="$HOME/.dotfiles/bygones-shell"
+{ [ -d "$SHELL_DIR" ] || git clone git@github.com:Lexiphea/bygones-shell.git "$SHELL_DIR"; } &&
+    (cd "$SHELL_DIR/arch" && makepkg -fsi --noconfirm) ||
+    print_warn "Could not install bygones-shell, skipping it"
 
 # The mouse app, a private repo, so this needs GitHub access
 if ! pacman -Q mhub > /dev/null 2>&1; then

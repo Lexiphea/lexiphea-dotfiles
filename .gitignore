@@ -8,3 +8,6 @@ gtk-4.0/*
 cava/config
 fish/fish_variables
 /.docs/
+
+# Its own private repo, cloned by install-packages.sh
+/bygones-shell/
