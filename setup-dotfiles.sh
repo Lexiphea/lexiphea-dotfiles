@@ -71,10 +71,16 @@ for unit in "$DOTFILES_DIR"/systemd/user/*; do
 done
 
 # The binary reads its templates from bygones-cli/src/data, so it stays in the repo
-print_info "Installing the caelestia CLI..."
+print_info "Installing the bygones CLI..."
 "$DOTFILES_DIR/bygones-cli/build"
 mkdir -p "$HOME/.local/bin"
-link "$DOTFILES_DIR/bygones-cli/target/caelestia" "$HOME/.local/bin/caelestia"
+link "$DOTFILES_DIR/bygones-cli/target/bygones" "$HOME/.local/bin/bygones"
+# Quickshell and older scripts still use the old name, for the command and its folders
+link bygones "$HOME/.local/bin/caelestia"
+for dir in .config .local/state .cache; do
+    mkdir -p "$HOME/$dir/bygones"
+    link bygones "$HOME/$dir/caelestia"
+done
 # Rebuild the binary whenever a pull changes bygones-cli
 link "$DOTFILES_DIR/bygones-cli/post-merge" "$DOTFILES_DIR/.git/hooks/post-merge"
 

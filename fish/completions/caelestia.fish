@@ -1,1 +1,0 @@
-../../bygones-cli/completions/caelestia.fish
