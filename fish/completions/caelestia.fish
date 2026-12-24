@@ -1,1 +1,1 @@
-../../caelestia-cli/completions/caelestia.fish
+../../bygones-cli/completions/caelestia.fish

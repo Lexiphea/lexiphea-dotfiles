@@ -71,14 +71,13 @@ for unit in "$DOTFILES_DIR"/systemd/user/*; do
     link "$unit" "$HOME/.config/systemd/user/$(basename "$unit")"
 done
 
-# The binary reads its templates from caelestia-cli/src/caelestia/data, so it stays in the repo
+# The binary reads its templates from bygones-cli/data, so it stays in the repo
 print_info "Installing the caelestia CLI..."
-# From rs/, so Cargo reads rs/.cargo/config.toml
-(cd "$DOTFILES_DIR/caelestia-cli/rs" && cargo static)
+"$DOTFILES_DIR/bygones-cli/build"
 mkdir -p "$HOME/.local/bin"
-link "$DOTFILES_DIR/caelestia-cli/rs/target/release/caelestia" "$HOME/.local/bin/caelestia"
-# Rebuild the binary whenever a pull changes caelestia-cli/rs
-link "$DOTFILES_DIR/caelestia-cli/rs/post-merge" "$DOTFILES_DIR/.git/hooks/post-merge"
+link "$DOTFILES_DIR/bygones-cli/target/caelestia" "$HOME/.local/bin/caelestia"
+# Rebuild the binary whenever a pull changes bygones-cli
+link "$DOTFILES_DIR/bygones-cli/post-merge" "$DOTFILES_DIR/.git/hooks/post-merge"
 
 print_info "Enabling system services..."
 sudo systemctl enable --now NetworkManager.service tailscaled.service input-remapper.service

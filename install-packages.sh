@@ -62,7 +62,8 @@ PACMAN_PACKAGES=(
 
 AUR_PACKAGES=(
     hyprscreenshot
-    # AUR dependencies of packages/caelestia-shell-deps, which makepkg can't install itself
+    # AUR dependencies of packages/caelestia-cli-deps and caelestia-shell-deps, which makepkg can't install itself
+    blood-lang-bin
     quickshell-git
     libcava
     ttf-rubik-vf

@@ -1,14 +1,16 @@
-# Dependencies of the caelestia CLI in ~/.dotfiles/caelestia-cli (Rust; setup-dotfiles.sh builds it with cargo).
+# Dependencies of the caelestia CLI in ~/.dotfiles/bygones-cli (Blood; setup-dotfiles.sh builds it).
 # After changing the list, bump pkgrel and reinstall with `makepkg -si` in this folder. Not `yay -B`: it runs
 # `git reset --hard` on the dotfiles repo and wipes uncommitted changes
 
 pkgname=caelestia-cli-deps
 pkgver=1
-pkgrel=3
+pkgrel=4
 pkgdesc='Dependencies of the caelestia CLI in ~/.dotfiles'
 arch=(any)
 depends=(
-    rust                  # Builds the binary
+    blood-lang-bin        # Builds the binary, with clang
+    clang
+    rust                  # Builds bygones-shell
     hyprland
     dconf                 # GTK theme
     ffmpeg                # Video wallpapers
