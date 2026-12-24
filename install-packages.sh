@@ -38,8 +38,7 @@ PACMAN_PACKAGES=(
     vlc
     mpv
     pavucontrol
-    thunar
-    thunar-archive-plugin
+    luciole
     steam
     yazi
     timeshift
@@ -148,6 +147,14 @@ for pkg in caelestia-cli-deps caelestia-shell-deps; do
     # makepkg, since yay -B runs `git reset --hard` on this repo
     (cd "$(dirname "$(realpath "$0")")/packages/$pkg" && makepkg -si --noconfirm --needed)
 done
+
+# The mouse app, a private repo, so this needs GitHub access
+if ! pacman -Q mhub > /dev/null 2>&1; then
+    print_info "Installing mhub..."
+    MHUB_DIR="$HOME/Projects/Personal/mhub"
+    { [ -d "$MHUB_DIR" ] || git clone git@github.com:Lexiphea/mhub.git "$MHUB_DIR"; } && "$MHUB_DIR/install.sh" ||
+        print_warn "Could not install mhub, skipping it"
+fi
 
 print_info "Package installation completed!"
 
