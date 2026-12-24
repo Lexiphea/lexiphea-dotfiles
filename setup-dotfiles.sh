@@ -70,6 +70,10 @@ for unit in "$DOTFILES_DIR"/systemd/user/*; do
     link "$unit" "$HOME/.config/systemd/user/$(basename "$unit")"
 done
 
+# bygones-shell's package has the service. This adds what is for this PC only
+mkdir -p "$HOME/.config/systemd/user/caelestia-shell.service.d"
+link "$DOTFILES_DIR/systemd/caelestia-shell.conf" "$HOME/.config/systemd/user/caelestia-shell.service.d/50-this-pc.conf"
+
 # The binary reads its templates from cli/src/data, so it stays in the repo
 print_info "Installing the bygones CLI..."
 "$DOTFILES_DIR/cli/build"
@@ -89,7 +93,8 @@ sudo systemctl enable --now NetworkManager.service tailscaled.service
 
 print_info "Enabling user services..."
 systemctl --user daemon-reload
-systemctl --user enable caelestia-shell.service openrgb-apply-profile.service tailscale-systray.service hex.service hex-mute-others.service hyprpolkitagent.service
+systemctl --user enable caelestia-shell.service || print_warn "bygones-shell is not installed"
+systemctl --user enable openrgb-apply-profile.service tailscale-systray.service hex.service hex-mute-others.service hyprpolkitagent.service
 
 print_info "Dotfiles setup completed!"
 print_info "Reload Hyprland with: hyprctl reload"

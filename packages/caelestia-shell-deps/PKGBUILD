@@ -1,14 +1,15 @@
-# Dependencies of the caelestia shell in ~/Projects/Personal/caelestia-shell, which is built from source.
+# Dependencies of the old Quickshell version in ~/Projects/Personal/caelestia-shell, which `bygones toggle` goes back
+# to. bygones-shell does not need them: its own package lists what it needs.
 # After changing the list, bump pkgrel and reinstall with `makepkg -si` in this folder. Not `yay -B`: it runs
 # `git reset --hard` on the dotfiles repo and wipes uncommitted changes
 
 pkgname=caelestia-shell-deps
 pkgver=1
-pkgrel=2
-pkgdesc='Dependencies of the caelestia shell in ~/Projects/Personal'
+pkgrel=3
+pkgdesc='Dependencies of the old Quickshell version, for bygones toggle'
 arch=(any)
 depends=(
-    caelestia-cli-deps
+    bygones-cli-deps
     quickshell-git
     hyprland
     qt6-base

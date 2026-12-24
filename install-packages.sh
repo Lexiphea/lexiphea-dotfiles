@@ -61,7 +61,7 @@ PACMAN_PACKAGES=(
 
 AUR_PACKAGES=(
     hyprscreenshot
-    # AUR dependencies of packages/caelestia-cli-deps and caelestia-shell-deps, which makepkg can't install itself
+    # AUR dependencies of packages/bygones-cli-deps and caelestia-shell-deps, which makepkg can't install itself
     blood-lang-bin
     quickshell-git
     libcava
@@ -140,13 +140,20 @@ else
     print_warn "No AUR packages to install"
 fi
 
-# Dependencies of the caelestia shell and CLI, which are built from this repo. The CLI's goes first since the
-# shell's depends on it
-print_info "Installing caelestia dependency packages..."
-for pkg in caelestia-cli-deps caelestia-shell-deps; do
+# Dependencies of the CLI and of the old Quickshell version. The CLI's goes first since the other depends on it
+print_info "Installing dependency packages..."
+for pkg in bygones-cli-deps caelestia-shell-deps; do
     # makepkg, since yay -B runs `git reset --hard` on this repo
     (cd "$(dirname "$(realpath "$0")")/packages/$pkg" && makepkg -si --noconfirm --needed)
 done
+
+# The shell, which isn't published yet, so its folder has to be here already
+if [ -d "$HOME/.dotfiles/bygones-shell/arch" ]; then
+    print_info "Installing bygones-shell..."
+    (cd "$HOME/.dotfiles/bygones-shell/arch" && makepkg -fsi --noconfirm)
+else
+    print_warn "There is no bygones-shell folder, skipping the desktop shell"
+fi
 
 # The mouse app, a private repo, so this needs GitHub access
 if ! pacman -Q mhub > /dev/null 2>&1; then
