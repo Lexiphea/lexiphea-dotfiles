@@ -1,1 +1,1 @@
-../../cli/completions/bygones.fish
+../../bygones-cli/completions/bygones.fish

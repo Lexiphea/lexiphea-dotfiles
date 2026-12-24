@@ -1,4 +1,4 @@
-# Dependencies of the bygones CLI in ~/.dotfiles/cli (Blood; setup-dotfiles.sh builds it).
+# Dependencies of the bygones CLI in ~/.dotfiles/bygones-cli (Blood; setup-dotfiles.sh builds it).
 # After changing the list, bump pkgrel and reinstall with `makepkg -si` in this folder. Not `yay -B`: it runs
 # `git reset --hard` on the dotfiles repo and wipes uncommitted changes
 
