@@ -4,7 +4,7 @@ After=graphical-session.target
 PartOf=graphical-session.target
 
 [Service]
-# ~/.dotfiles/bygones-shell/desktop/install puts the shell and its calculator helper here
+# ~/.dotfiles/bygones-shell/install puts the shell and its calculator helper here
 Environment=BYGONES_LIB_DIR=%h/.local/lib/bygones
 # The shell runs the caelestia CLI in ~/.local/bin
 Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin
