@@ -1,11 +1,11 @@
-# Dependencies of the caelestia shell in ~/.dotfiles/caelestia-shell, which is built from source.
+# Dependencies of the caelestia shell in ~/Projects/Personal/caelestia-shell, which is built from source.
 # After changing the list, bump pkgrel and reinstall with `makepkg -si` in this folder. Not `yay -B`: it runs
 # `git reset --hard` on the dotfiles repo and wipes uncommitted changes
 
 pkgname=caelestia-shell-deps
 pkgver=1
 pkgrel=2
-pkgdesc='Dependencies of the caelestia shell in ~/.dotfiles'
+pkgdesc='Dependencies of the caelestia shell in ~/Projects/Personal'
 arch=(any)
 depends=(
     caelestia-cli-deps

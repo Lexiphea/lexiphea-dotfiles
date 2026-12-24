@@ -60,12 +60,11 @@ link() {
 }
 
 print_info "Linking configs into ~/.config..."
-for dir in caelestia cava fastfetch fish gtk-3.0 gtk-4.0 hypr kitty yazi; do
+for dir in cava fastfetch fish gtk-3.0 gtk-4.0 hypr kitty yazi; do
     link "$DOTFILES_DIR/$dir" "$HOME/.config/$dir"
 done
 
-mkdir -p "$HOME/.config/quickshell" "$HOME/.config/xdg-desktop-portal" "$HOME/.config/systemd/user"
-link "$DOTFILES_DIR/caelestia-shell" "$HOME/.config/quickshell/caelestia"
+mkdir -p "$HOME/.config/xdg-desktop-portal" "$HOME/.config/systemd/user"
 link "$DOTFILES_DIR/xdg-desktop-portal/hyprland-portals.conf" "$HOME/.config/xdg-desktop-portal/hyprland-portals.conf"
 for unit in "$DOTFILES_DIR"/systemd/user/*; do
     link "$unit" "$HOME/.config/systemd/user/$(basename "$unit")"
