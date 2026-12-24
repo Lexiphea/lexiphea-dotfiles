@@ -12,7 +12,7 @@ local idle_inhibitor = "~/.local/bin/bygones shell idleInhibitor "
 -- The shell loses track of its screens when the outputs are swapped (bar and launcher stop drawing),
 -- so restart it once the new outputs are in place. Runs last so the inhibitor IPC still reaches it.
 -- The lock screen goes with the shell, so a locked session is locked again.
-local restart_shell = "; sleep 1; if test \"$(hyprctl locked)\" = false; then ~/Scripts/restart_caelestia.sh;"
+local restart_shell = "; sleep 1; if test \"$(hyprctl locked)\" = false; then ~/Scripts/restart_shell.sh;"
     .. " else ~/Scripts/restore_hyprland_session.sh; fi"
 
 -- Returns the marker's contents, or nil when headless mode is off.
