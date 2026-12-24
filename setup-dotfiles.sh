@@ -70,7 +70,7 @@ for unit in "$DOTFILES_DIR"/systemd/user/*; do
     link "$unit" "$HOME/.config/systemd/user/$(basename "$unit")"
 done
 
-# The binary reads its templates from bygones-cli/data, so it stays in the repo
+# The binary reads its templates from bygones-cli/src/data, so it stays in the repo
 print_info "Installing the caelestia CLI..."
 "$DOTFILES_DIR/bygones-cli/build"
 mkdir -p "$HOME/.local/bin"
