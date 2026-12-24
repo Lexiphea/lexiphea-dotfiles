@@ -7,11 +7,13 @@ local marker = ("%s/hypr/%s/headless"):format(
     os.getenv("HYPRLAND_INSTANCE_SIGNATURE")
 )
 
-local idle_inhibitor = "qs -c caelestia ipc call idleInhibitor "
+local idle_inhibitor = "~/.local/bin/caelestia shell idleInhibitor "
 
 -- Caelestia loses track of its screens when the outputs are swapped (bar and launcher stop drawing),
 -- so restart it once the new outputs are in place. Runs last so the inhibitor IPC still reaches it.
-local restart_shell = "; sleep 1; ~/Scripts/restart_caelestia.sh"
+-- The lock screen goes with the shell, so a locked session is locked again.
+local restart_shell = "; sleep 1; if test \"$(hyprctl locked)\" = false; then ~/Scripts/restart_caelestia.sh;"
+    .. " else ~/Scripts/restore_hyprland_session.sh; fi"
 
 -- Returns the marker's contents, or nil when headless mode is off.
 local function read_marker()
