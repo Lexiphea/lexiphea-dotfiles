@@ -26,6 +26,7 @@ PACMAN_PACKAGES=(
     kitty
     zed
     neovim
+    wl-clipboard
     direnv
     fastfetch
     playerctl
