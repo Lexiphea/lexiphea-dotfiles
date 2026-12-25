@@ -80,8 +80,8 @@ print_info "Installing the bygones CLI..."
 mkdir -p "$HOME/.local/bin"
 link "$DOTFILES_DIR/bygones-cli/target/bygones" "$HOME/.local/bin/bygones"
 mkdir -p "$HOME"/{.config,.local/state,.cache}/bygones
-# Rebuild the binary whenever a pull changes bygones-cli
-link "$DOTFILES_DIR/hooks/post-merge" "$DOTFILES_DIR/.git/hooks/post-merge"
+# direnv rebuilds the binary when bygones-cli changes
+direnv allow "$DOTFILES_DIR/bygones-cli"
 
 print_info "Enabling system services..."
 sudo systemctl enable --now NetworkManager.service tailscaled.service
