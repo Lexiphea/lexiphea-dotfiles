@@ -1,8 +1,0 @@
-#!/bin/sh
-# Git post-merge hook, linked into .git/hooks by setup-dotfiles.sh.
-# ~/.local/bin/bygones runs the build output directly, so rebuild it whenever a pull moves the
-# bygones-cli submodule. Update it first: a plain `git pull` leaves it on the old commit.
-git diff --quiet ORIG_HEAD HEAD -- bygones-cli && exit 0
-git submodule update --init bygones-cli || exit 0
-echo "bygones-cli changed, rebuilding the bygones binary..."
-bygones-cli/build || echo "bygones: build failed, the previous binary is still in place" >&2
