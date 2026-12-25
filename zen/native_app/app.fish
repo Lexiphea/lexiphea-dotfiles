@@ -10,7 +10,7 @@ function message -a msg
 end
 
 set -q XDG_STATE_HOME && set -l state $XDG_STATE_HOME || set -l state $HOME/.local/state
-set -l state_dir $state/bygones
+set -l state_dir $state/bygones/scheme
 set -l scheme_path $state_dir/scheme.json
 
 message (jq -c . $scheme_path)
